@@ -14,7 +14,7 @@ const types = {
 const server = http.createServer((request, response) => {
   const url = new URL(request.url, `http://localhost:${port}`);
   const safePath = path.normalize(decodeURIComponent(url.pathname)).replace(/^(\.\.[/\\])+/, "");
-  const requestedPath = safePath === "/" ? "/index.html" : safePath;
+  const requestedPath = safePath === "\\" || safePath === "/" ? "index.html" : safePath.replace(/^[/\\]/, "");
   const filePath = path.join(root, requestedPath);
 
   if (!filePath.startsWith(root)) {
