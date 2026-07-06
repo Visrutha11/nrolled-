@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NROLLED Leave Management</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Workspace summary">
+        <div>
+          <p class="eyebrow">NROLLED</p>
+          <h1>Leave Desk</h1>
+          <p class="lede">Manage employee leave requests, balances, and approvals from one compact dashboard.</p>
+        </div>
+
+        <section class="balance-panel" aria-labelledby="balance-title">
+          <div class="section-heading">
+            <p class="eyebrow">Employee</p>
+            <h2 id="balance-title">Leave Balance</h2>
+          </div>
+          <div class="balance-grid" id="balanceGrid"></div>
+        </section>
+
+        <section class="notice-panel" aria-labelledby="notice-title">
+          <div class="section-heading">
+            <p class="eyebrow">Updates</p>
+            <h2 id="notice-title">Notifications</h2>
+          </div>
+          <ul class="notice-list" id="noticeList"></ul>
+        </section>
+      </aside>
+
+      <section class="workspace" aria-label="Leave management workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Dashboard</p>
+            <h2>Requests Overview</h2>
+          </div>
+          <button class="secondary-button" id="resetDemoButton" type="button">Reset Demo</button>
+        </header>
+
+        <section class="metric-row" id="metricRow" aria-label="Request metrics"></section>
+
+        <div class="content-grid">
+          <section class="tool-panel" aria-labelledby="apply-title">
+            <div class="section-heading">
+              <p class="eyebrow">Employee</p>
+              <h2 id="apply-title">Apply For Leave</h2>
+            </div>
+            <form id="leaveForm" class="leave-form">
+              <label>
+                Employee
+                <select id="employeeSelect" required></select>
+              </label>
+              <label>
+                Leave Type
+                <select id="leaveTypeSelect" required>
+                  <option value="annual">Annual Leave</option>
+                  <option value="sick">Sick Leave</option>
+                  <option value="casual">Casual Leave</option>
+                </select>
+              </label>
+              <div class="form-row">
+                <label>
+                  Start Date
+                  <input id="startDateInput" type="date" required />
+                </label>
+                <label>
+                  End Date
+                  <input id="endDateInput" type="date" required />
+                </label>
+              </div>
+              <label>
+                Reason
+                <textarea id="reasonInput" rows="4" maxlength="180" placeholder="Brief reason for leave" required></textarea>
+              </label>
+              <p class="form-feedback" id="formFeedback" role="status"></p>
+              <button class="primary-button" type="submit">Submit Request</button>
+            </form>
+          </section>
+
+          <section class="tool-panel" aria-labelledby="admin-title">
+            <div class="section-heading with-controls">
+              <div>
+                <p class="eyebrow">Admin</p>
+                <h2 id="admin-title">All Requests</h2>
+              </div>
+              <select id="statusFilter" aria-label="Filter requests by status">
+                <option value="all">All</option>
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+              </select>
+            </div>
+            <div class="request-list" id="requestList"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
